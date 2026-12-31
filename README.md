@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kaos Muay Thai website
 
-## Getting Started
+Marketing site for KAOSMT, a Muay Thai and self-defense academy in Helena, MT. Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4, and deployed on [Vercel](https://vercel.com).
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build. Must pass before merging to `main` |
+| `npm run start` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Put local environment variables in `.env.local`, which is not committed.
 
-## Learn More
+## Deployment (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+- Merging to `main` deploys to production automatically, so only merge production-ready code.
+- Every pull request gets a Vercel preview deployment, and its status shows as a check on the PR.
+- Environment variables live in the Vercel project settings, never in committed files.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Used for |
+| --- | --- |
+| `RESEND_API_KEY` | Sending contact and kids-inquiry form emails through Resend |
 
-## Deploy on Vercel
+## Project layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/(main)/` holds the main pages: home, about, contact and schedule.
+- `src/app/classes/` and `src/app/kids-muay-thai/` are standalone landing pages.
+- `src/app/api/` holds the form API routes. Both forms email submissions through Resend; nothing is stored in a database.
+- `src/components/sections/` has one component per page section.
+- `src/components/layout/` has the shared header and footer.
