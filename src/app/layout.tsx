@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 import Script from "next/script";
-import GoogleTag from "@/components/analytics/GoogleTag";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import MetaPixel, { MetaPixelNoscript } from "@/components/analytics/MetaPixel";
 import MetaPixelPageView from "@/components/analytics/MetaPixelPageView";
 import "./globals.css";
@@ -37,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${anton.variable} ${inter.variable}`}>
       <head>
-        <GoogleTag />
+        <GoogleAnalytics />
         <MetaPixel />
       </head>
       <body className={`${inter.className} antialiased`}>

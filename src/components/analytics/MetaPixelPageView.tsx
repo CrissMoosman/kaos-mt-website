@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
+    gaTrack?: (...args: unknown[]) => void;
   }
 }
 

@@ -11,10 +11,10 @@ type OfferButtonProps = {
 };
 
 /**
- * Offer CTA. Reports InitiateCheckout to Meta when someone leaves for GymDesk,
+ * Offer CTA. Reports the click to Meta and Google Analytics when someone leaves for GymDesk,
  * because the purchase itself happens on GymDesk's site.
- * trackSingle is deliberate: Tag Manager loads a second pixel on this site,
- * and plain "track" would send the event to both.
+ * trackSingle keeps the event on our own pixel, even if another tag ever
+ * loads a second one.
  */
 export default function OfferButton({ name, price, signupUrl, className }: OfferButtonProps) {
   function trackClick() {
@@ -22,6 +22,11 @@ export default function OfferButton({ name, price, signupUrl, className }: Offer
       content_name: name,
       value: price,
       currency: "USD",
+    });
+    window.gaTrack?.("event", "begin_checkout", {
+      value: price,
+      currency: "USD",
+      items: [{ item_name: name, price, quantity: 1 }],
     });
   }
 
