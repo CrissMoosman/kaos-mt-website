@@ -1,10 +1,5 @@
-import { randomUUID } from "node:crypto";
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { PutCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
 import { Resend } from "resend";
-import { ADMIN_COOKIE_NAME, verifyAdminSession } from "@/lib/adminAuth";
-import { dynamo, KIDS_INQUIRY_TABLE, type KidsInquiryRecord } from "@/lib/dynamo";
 
 const interestLabels: Record<string, string> = {
   "program-updates": "Program updates",
@@ -62,43 +57,5 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
   }
 
-  // Persist to DynamoDB. Failures are logged but do not fail the user-facing
-  // response — the notification email has already been sent.
-  try {
-    const item: KidsInquiryRecord = {
-      id: randomUUID(),
-      parentName,
-      email,
-      phone: phone ?? "",
-      childFirstName,
-      childAge,
-      interests,
-      questions: questions ?? "",
-      parentConfirmed,
-      submittedAt: new Date().toISOString(),
-    };
-    await dynamo.send(new PutCommand({ TableName: KIDS_INQUIRY_TABLE, Item: item }));
-  } catch (dynamoError) {
-    console.error("DynamoDB PutItem failed:", dynamoError);
-  }
-
   return NextResponse.json({ success: true }, { status: 200 });
-}
-
-export async function GET() {
-  const cookieStore = await cookies();
-  const session = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
-  if (!verifyAdminSession(session)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  try {
-    const result = await dynamo.send(new ScanCommand({ TableName: KIDS_INQUIRY_TABLE }));
-    const items = (result.Items ?? []) as KidsInquiryRecord[];
-    items.sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : a.submittedAt > b.submittedAt ? -1 : 0));
-    return NextResponse.json({ inquiries: items }, { status: 200 });
-  } catch (dynamoError) {
-    console.error("DynamoDB Scan failed:", dynamoError);
-    return NextResponse.json({ error: "Failed to fetch inquiries" }, { status: 500 });
-  }
 }
