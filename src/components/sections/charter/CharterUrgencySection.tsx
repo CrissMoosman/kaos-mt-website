@@ -36,7 +36,7 @@ export default function CharterUrgencySection() {
           </ul>
 
           <p className="text-red-400 font-bold text-sm uppercase tracking-widest mb-8">
-            Charter closes July 18th — or when spots fill.
+            Charter closes when spots fill.
           </p>
 
           <a

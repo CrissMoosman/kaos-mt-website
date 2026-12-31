@@ -69,7 +69,7 @@ export default function HeroSection() {
         </div>
 
         <p className="text-neutral-400 text-sm">
-          No experience required.&nbsp; Beginner-friendly coaching.&nbsp; Grand opening July 18.
+          No experience required.&nbsp; Beginner-friendly coaching.
         </p>
       </div>
     </section>

@@ -68,7 +68,7 @@ export default function CharterHeroSection() {
             </a>
             <p className="flex items-center gap-2 text-white/35 text-[11px] uppercase tracking-widest">
               <LockIcon className="w-3 h-3 flex-shrink-0" />
-              Limited to 25 Members · Closes July 18th
+              Limited to 25 Members
             </p>
           </div>
         </div>

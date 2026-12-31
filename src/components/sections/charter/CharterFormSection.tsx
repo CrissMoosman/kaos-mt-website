@@ -71,7 +71,7 @@ export default function CharterFormSection() {
       <div className="relative z-10 max-w-lg mx-auto bg-white/90 px-8 md:px-12 py-14">
         <div className="text-center mb-10">
           <div className="inline-block bg-red-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 mb-4">
-            Limited — 25 Spots · Closes July 18th
+            Limited — 25 Spots
           </div>
           <h2
             className="text-3xl md:text-4xl text-neutral-900 uppercase mb-3"
