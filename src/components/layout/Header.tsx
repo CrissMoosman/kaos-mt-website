@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/ui/Button";
 
 const navLinks = [
@@ -18,7 +19,7 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-neutral-950/95 backdrop-blur-sm border-b border-white/5">
       <div className="max-w-[1080px] mx-auto px-6 py-3 flex items-center justify-between gap-6">
-        <a href="/" className="flex-shrink-0 flex flex-col items-center">
+        <Link href="/" className="flex-shrink-0 flex flex-col items-center">
           <Image
             src="/kaos-shield-logo.webp"
             alt="KAOSMT logo"
@@ -30,17 +31,17 @@ export default function Header() {
           <div className="text-white/30 text-[9px] uppercase tracking-[0.2em] mt-0.5">
             Muay Thai | Self Defense
           </div>
-        </a>
+        </Link>
 
         <nav className="hidden md:flex items-center gap-6">
           {navLinks.map(({ label, href }) => (
-            <a
+            <Link
               key={label}
               href={href}
               className="text-white/60 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors duration-150 whitespace-nowrap"
             >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -87,14 +88,14 @@ export default function Header() {
       {open && (
         <div className="md:hidden bg-neutral-950 border-t border-white/5 px-6 py-6 space-y-1">
           {navLinks.map(({ label, href }) => (
-            <a
+            <Link
               key={label}
               href={href}
               onClick={() => setOpen(false)}
               className="block text-white/70 hover:text-white text-sm font-bold uppercase tracking-widest py-3 border-b border-white/5 transition-colors"
             >
               {label}
-            </a>
+            </Link>
           ))}
           <div className="pt-4">
             <Button href="https://kaosmt.gymdesk.com/signup/v/An7yd" target="_blank" rel="noopener noreferrer" size="md" className="w-full text-center text-xs tracking-widest">
