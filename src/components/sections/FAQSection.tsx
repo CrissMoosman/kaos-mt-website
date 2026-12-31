@@ -16,10 +16,6 @@ const faqs = [
     a: "Just yourself. We'll guide you through everything you need for your first class.",
   },
   {
-    q: "When are you opening?",
-    a: "We're opening soon. Founding members will get early access and be the first to know our exact opening date.",
-  },
-  {
     q: "Is this safe for beginners?",
     a: "Yes. We focus on controlled, structured training in a supportive environment. Safety and proper technique are always the priority.",
   },
