@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 import Script from "next/script";
 import GoogleTag from "@/components/analytics/GoogleTag";
+import MetaPixel, { MetaPixelNoscript } from "@/components/analytics/MetaPixel";
+import MetaPixelPageView from "@/components/analytics/MetaPixelPageView";
 import "./globals.css";
 
 const anton = Anton({
@@ -36,8 +38,11 @@ export default function RootLayout({
     <html lang="en" className={`${anton.variable} ${inter.variable}`}>
       <head>
         <GoogleTag />
+        <MetaPixel />
       </head>
       <body className={`${inter.className} antialiased`}>
+        <MetaPixelNoscript />
+        <MetaPixelPageView />
         {children}
         <Script src="https://app.gymdesk.com/js/widgets.js" />
       </body>
