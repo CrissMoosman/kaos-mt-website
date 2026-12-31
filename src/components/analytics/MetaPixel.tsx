@@ -1,4 +1,4 @@
-const PIXEL_ID = "1962911604693954";
+export const PIXEL_ID = "1962911604693954";
 
 const initScript = `
 !function(f,b,e,v,n,t,s)
