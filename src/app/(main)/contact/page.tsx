@@ -6,7 +6,7 @@ import ContactForm from "@/components/sections/ContactForm";
 export const metadata: Metadata = {
   title: "Contact KAOSMT | Helena, MT",
   description:
-    "Contact KAOSMT with questions about classes, memberships, private training, seminars, or the July grand opening in Helena, Montana.",
+    "Contact KAOSMT with questions about classes, memberships, private training, or seminars in Helena, Montana.",
 };
 
 const followReasons = [
@@ -14,7 +14,6 @@ const followReasons = [
   "Training videos",
   "Student progress",
   "Seminar registration",
-  "Grand opening updates",
   "Schedule changes",
   "New program announcements",
 ];
@@ -47,7 +46,7 @@ export default function ContactPage() {
           <div className="w-14 h-[3px] bg-red-600 mb-8" />
           <p className="text-neutral-300 text-xl max-w-2xl leading-relaxed">
             Contact KAOSMT with questions about classes, memberships, private
-            training, seminars, or the July grand opening.
+            training, or seminars.
           </p>
         </div>
       </section>

@@ -20,7 +20,6 @@ const programOptions = [
   { value: "conditioning", label: "Muay Thai Strength & Conditioning" },
   { value: "womens-self-defense", label: "Women's Self-Defense" },
   { value: "private-training", label: "Private Training" },
-  { value: "grand-opening", label: "Grand Opening" },
   { value: "general", label: "General Question" },
 ];
 
