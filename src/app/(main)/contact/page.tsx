@@ -6,7 +6,7 @@ import ContactForm from "@/components/sections/ContactForm";
 export const metadata: Metadata = {
   title: "Contact KAOSMT | Helena, MT",
   description:
-    "Contact KAOSMT with questions about classes, memberships, private training, or seminars in Helena, Montana.",
+    "Questions about classes, memberships, private training, or seminars? Contact KAOSMT in Helena, Montana. No experience required. Send us a message today.",
 };
 
 const followReasons = [

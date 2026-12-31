@@ -16,13 +16,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kaos Muay Thai & Self Defense | Helena's Newest Martial Arts Academy",
+  title: "Muay Thai & Self-Defense in Helena, MT | Kaos Muay Thai",
   description:
-    "Train for fitness, learn real self-defense, and build confidence at Kaos Muay Thai. Founding memberships now available in Helena, MT. Limited to 50 spots.",
+    "Train Muay Thai, self-defense, and conditioning at Kaos Muay Thai in Helena, MT. Build fitness and confidence. No experience required. Start training today.",
   openGraph: {
-    title: "Kaos Muay Thai & Self Defense | Helena's Newest Martial Arts Academy",
+    title: "Kaos Muay Thai | Muay Thai & Self-Defense in Helena, MT",
     description:
-      "Train for fitness, learn real self-defense, and build confidence. Founding memberships now available — limited to 50 spots.",
+      "Muay Thai. Self-Defense. Real Training. Coach-led classes in Helena, Montana. No experience required. Start training today.",
     type: "website",
   },
 };
