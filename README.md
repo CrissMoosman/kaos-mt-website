@@ -2,6 +2,8 @@
 
 Marketing site for KAOSMT, a Muay Thai and self-defense academy in Helena, MT. Built with Next.js 16 (App Router), TypeScript and Tailwind CSS v4, and deployed on [Vercel](https://vercel.com).
 
+Live site: https://www.kaos-mt.com (`kaos-mt.com` redirects to `www`).
+
 ## Local development
 
 ```bash
